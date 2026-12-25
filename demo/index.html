@@ -1,0 +1,73 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RideShare | Interactive demo by Ankit Thakur</title>
+<link rel="icon" href="../mark.svg">
+<link rel="stylesheet" href="demo.css">
+<script src="demo.js" defer></script>
+</head>
+<body>
+<header><nav><a href="../index.html#work"><span aria-hidden="true">←</span> Back to portfolio</a><a href="https://github.com/Thakur0023/RideShare">Backend code ↗</a></nav></header>
+<main>
+<div class="head"><strong>RideShare</strong><span>Rider demo</span></div>
+<p class="note">This simulation runs in your browser. No real rides or payments.</p>
+<div class="app">
+<section class="map" aria-label="Illustrated route in New Delhi">
+<svg viewBox="0 0 660 510" role="img" aria-label="Illustrated Delhi map with pickup, destination and simulated driver">
+<defs>
+<pattern id="grid" patternUnits="userSpaceOnUse" width="85" height="60" patternTransform="rotate(-19)">
+<rect width="85" height="60" fill="#d7e7e4"/>
+<path d="M0 0H85V60H0Z M34 0V60 M34 33H85" stroke="#f3f9f5" stroke-width="5" fill="none"/>
+</pattern>
+<g id="ways" fill="none" stroke-linejoin="round">
+<path d="M-20 112L162 158L285 110L348 159L520 140L680 250 M150 -20L162 158L233 241L140 339L175 540 M-10 425L140 339L305 354L415 301L520 380L670 348 M-10 215L80 240L162 158L250 202L348 159L415 301L490 248L670 215 M80 -20L85 66L162 158L60 328L-10 340 M290 -20L285 110L250 202L233 241L305 354L312 550 M460 -10L348 159L490 248L520 380L450 520 M585 -10L520 140L490 248L665 420 M140 339L205 450L415 301L665 296"/>
+</g>
+</defs>
+<rect width="660" height="510" fill="url(#grid)"/>
+<path fill="#b7dcbf" d="M0 0H120L132 100L0 66Z M215 420L334 359L378 456L259 510H200Z M300 0H440L350 132L300 97Z M437 156L507 152L484 222Z M170 176L231 207L230 228Z"/>
+<path stroke="#96d3dd" stroke-width="37" d="M536 -20C490 160 700 102 590 310S617 444 620 550" fill="none"/>
+<use href="#ways" stroke="#c2d6d3" stroke-width="17"/>
+<use href="#ways" stroke="#fffefa" stroke-width="12"/>
+<g fill="#56716e" font-family="Arial,sans-serif" font-weight="600" font-size="16" text-anchor="middle">
+<text x="244" y="59" letter-spacing="4">NEW DELHI</text>
+<text x="69" y="400">Jor Bagh</text>
+<text x="394" y="463">Kailash</text>
+<text x="381" y="224">Nizamuddin</text>
+</g>
+<path id="route" fill="none" stroke="#007561" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+<path id="approach" d="M0 215L80 240L162 158L250 202" fill="none" stroke="#007561" stroke-dasharray="9 8" stroke-width="5" opacity="0"/>
+<g id="start" transform="translate(250 202)">
+<circle r="12" fill="#006957" stroke="white" stroke-width="5"/>
+<rect x="-66" y="-57" width="132" height="35" rx="10" fill="#073c3b"/><text y="-34" fill="white" font-size="18" text-anchor="middle">India Gate</text>
+</g>
+<g id="end">
+<circle r="12" fill="#ffbc3b" stroke="#173c3b" stroke-width="5"/>
+<rect x="-80" y="21" width="160" height="35" rx="10" fill="#073c3b"/><text id="pin" y="45" fill="white" text-anchor="middle" font-size="18"></text>
+</g>
+<g id="car" opacity="0"><circle r="22" fill="#ffcb53" stroke="#073c3b" stroke-width="3"/><path d="M-13 6V-2L-9 -10H8L13 -2V6ZM-9 6V10M9 6V10M-12 -2H12" fill="none" stroke="#073c3b" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/></g>
+</svg>
+<div id="mapState"></div>
+</section>
+<section class="panel">
+<h1 id="title" aria-live="polite" aria-atomic="true"></h1>
+<div id="booking">
+<label for="destination">From India Gate to</label>
+<select id="destination"><option>Lotus Temple</option><option>Connaught Place</option><option>Humayun’s Tomb</option></select>
+<label class="check"><input type="checkbox" id="surge" checked> Fewer than 3 nearby drivers</label>
+</div>
+<p id="status"></p>
+<div class="fare">
+<div><span id="fareLabel">Estimated fare</span><strong id="total"></strong></div>
+<div><span>Base fare</span><span>₹40.00</span></div>
+<div><span id="distance"></span><span id="charge"></span></div>
+</div>
+<button id="action"></button>
+<button id="reset" hidden>Cancel ride</button>
+</section>
+</div>
+<p class="fine">Map for illustration only. The demo uses sample straight-line distances and the <a href="https://github.com/Thakur0023/RideShare">RideShare pricing rules</a>.</p>
+</main>
+</body>
+</html>

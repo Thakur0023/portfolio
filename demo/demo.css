@@ -1,0 +1,50 @@
+﻿*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 Arial,sans-serif;color:#103c3c;background:#f3f9f6}
+header{background:#0b0b0f;border-bottom:3px solid #d62540}
+nav,main{width:min(1100px,92%);margin:auto}
+nav,.head,.fare div,.check{display:flex;align-items:center}
+nav,.fare div{justify-content:space-between}
+nav{height:60px;font-size:14px}
+nav a{text-decoration:none;color:white}
+nav a:hover{color:#ff596b}
+nav span{color:#ff384d;font-size:20px;vertical-align:-1px;margin-right:7px}
+.head{gap:16px;margin-top:clamp(20px,5vh,65px)}
+.head strong{font-size:34px;letter-spacing:-1.4px}
+.head span,#mapState{background:#bff3df;border-radius:40px;font-size:14px;font-weight:bold;padding:5px 13px}
+.note,.fine,#status,label{color:#435f5a}
+.note{margin:4px 0 23px}
+.app{background:white;display:grid;grid-template-columns:1.55fr 1fr;border-radius:26px;overflow:hidden;box-shadow:0 16px 50px #06433214}
+.map{position:relative;display:grid;align-items:center;background:#d7e7e4}
+svg{width:100%;display:block}
+#mapState{position:absolute;top:16px;left:16px;padding:6px 14px;background:white;box-shadow:0 3px 10px #11333015}
+.panel{padding:clamp(21px,3vw,42px);align-self:center}
+h1{font-size:31px;line-height:1.1;margin:0 0 18px;letter-spacing:-1px}
+label,.fare{font-size:15px}
+.check{gap:8px;cursor:pointer}
+input{width:18px;height:18px;accent-color:#006b58;margin:0}
+select,button{font:inherit;color:inherit;cursor:pointer;border:1px solid #85a9a3;padding:12px;border-radius:12px;width:100%;background:white;margin:6px 0 13px}
+.fare{background:#e6f4ef;border-radius:15px;margin-top:18px;padding:18px}
+.fare div{gap:9px}
+.fare div+div{margin-top:6px;font-size:14px}
+.fare strong{font-size:23px}
+button{font-weight:bold;background:#006b58;color:white;border:0;margin:18px 0 0}
+button:hover{background:#074c43}
+#reset{background:white;color:#006b58;margin:3px 0 0;padding:5px}
+#reset:hover{text-decoration:underline}
+.fine{font-size:14px;margin:20px 0}
+.fine a{color:#006b58}
+:focus-visible{outline:3px solid #b84623;outline-offset:3px}
+@media(max-width:850px){
+.app{display:block}
+main{max-width:560px}
+.map svg{max-height:34vh}
+#mapState{top:6px;left:6px;font-size:11px;padding:4px 8px}
+.head{margin-top:12px}
+.head strong{font-size:27px}
+.note{font-size:14px;margin:0 0 12px}
+nav{height:48px}
+.panel{padding:18px}
+h1{font-size:25px;margin-bottom:8px}
+.fare,button{margin-top:12px;padding:11px}
+select{padding:9px}
+}
