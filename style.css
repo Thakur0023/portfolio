@@ -16,8 +16,15 @@ nav{height:78px;font-size:15px;font-weight:bold}
 .outline,.primary{gap:13px;border:1px solid #ffffff40;border-radius:6px;padding:8px 18px}
 .outline span,.primary span{font-size:20px;line-height:1}
 .hero{isolation:isolate;position:relative;background:#030306;overflow:hidden}
-.hero:before,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
-.hero:before{background:url(assets/moon.jpg) center 24%/cover no-repeat;top:57px;max-width:1850px;margin:auto}
+.scene,.hero:after{content:"";position:absolute;inset:0;z-index:-1}
+.scene{top:57px;max-width:1850px;margin:auto;container-type:size;pointer-events:none;z-index:-2;
+  --main:url(assets/moon.jpg);--other:url(assets/infinity.jpg);--halo:#79eaff;--radius:clamp(110px,14vw,225px)}
+.art{position:absolute;width:max(100cqw,177.69cqh);aspect-ratio:1672/941;left:50%;top:24%;--position:translate(-50%,-24%);transform:var(--position);background:var(--main) center/100% 100% no-repeat}
+@media(max-width:700px){:root:not([data-theme=gojo]) .base,[data-theme=gojo] .alternate{translate:0 1.6%}}
+.alternate{background-image:var(--other)}
+.lens{position:absolute;inset:0;visibility:hidden;mask-image:radial-gradient(circle var(--radius) at var(--x) var(--y),black 62%,transparent)}
+.revealing .lens{visibility:visible}
+.lens:after{content:"";position:absolute;inset:0;background:radial-gradient(circle var(--radius) at var(--x) var(--y),transparent 57%,color-mix(in srgb,var(--halo) 45%,transparent) 78%,transparent)}
 .hero:after{background:linear-gradient(0deg,var(--bg),transparent 18%),linear-gradient(90deg,#030305 0%,#030305aa 28%,transparent 56%)}
 .hero .wrap{padding-block:clamp(157px,13vw,215px) clamp(100px,9vw,170px)}
 .kicker,b,.tags{font:bold 13px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:#ff5366}
@@ -60,11 +67,11 @@ button[aria-pressed=true]{background:#fdf7f9;color:#17090d}
 #about p{max-width:720px}
 #about h2{margin:20px 0}
 footer{padding:28px 0;border-top:1px solid var(--line);font-size:14px;color:var(--dim)}
-@media(min-width:1850px){.hero:before{mask-image:linear-gradient(90deg,transparent,black 15% 85%,transparent)}}
-@media(max-width:950px){.wrap{width:90%}.hero:before{background-position:55% top}.hero:after{background:linear-gradient(0deg,var(--bg),transparent 23%),linear-gradient(90deg,#030305 0%,#03030599 37%,transparent 70%)}.project{grid-template-columns:1fr 1.4fr auto}.project b{display:none}.links{gap:24px}.skills{gap:15px}}
+@media(min-width:1850px){.scene{mask-image:linear-gradient(90deg,transparent,black 15% 85%,transparent)}}
+@media(max-width:950px){.wrap{width:90%}.art{left:55%;top:0;--position:translateX(-55%)}.hero:after{background:linear-gradient(0deg,var(--bg),transparent 23%),linear-gradient(90deg,#030305 0%,#03030599 37%,transparent 70%)}.project{grid-template-columns:1fr 1.4fr auto}.project b{display:none}.links{gap:24px}.skills{gap:15px}}
 @media(max-width:700px){
 nav{height:64px;font-size:14px}.brand{font-size:19px;gap:6px}.brand img{width:30px}.links{gap:16px}.links a:nth-child(2){display:none}.outline{padding:0;border:0;gap:4px}.outline span{font-size:15px}
-.hero:before{top:64px;background-size:auto 86vw;background-position:89% top}
+.scene{top:64px;--radius:24vw}.art{width:152.8vw;left:89%;--position:translateX(-89%)}
 .hero:after{background:linear-gradient(0deg,var(--bg) 0%,transparent 15%),linear-gradient(180deg,transparent 43vw,#030306 101vw)}
 .hero .wrap{padding:calc(60vw + 30px) 0 46px}
 h1{font-size:clamp(75px,14.8vw,101px);line-height:.91;margin:14px 0 18px}
@@ -74,3 +81,55 @@ h1{font-size:clamp(75px,14.8vw,101px);line-height:.91;margin:14px 0 18px}
 }
 @media(max-width:410px){.brand{font-size:0;gap:0}.links a:nth-child(2){display:block}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}a,button{transition:color .18s,background-color .18s}}
+
+/* The header controls the saved palette. The portrait previews the other one. */
+.tools,.actions{display:flex;align-items:center;gap:16px}
+.actions{margin-top:28px;flex-wrap:wrap}
+.actions a{margin:0;height:52px}
+.actions .outline{font-weight:bold;background:#08080aa8}
+.theme{display:flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid #ffffff32;background:#08080b;line-height:1.5;color:white;white-space:nowrap}
+.theme span{width:34px;height:18px;padding:3px;border-radius:20px;background:#57202a}
+.theme span:before{content:"";display:block;width:12px;height:12px;background:var(--red);border-radius:50%;box-shadow:0 0 9px var(--red)}
+.theme[aria-checked=true] span{background:#153b69}
+.theme[aria-checked=true] span:before{transform:translateX(16px)}
+.theme:hover{border-color:var(--red)}
+.portrait{display:block;position:absolute;top:82px;bottom:6%;left:49%;width:48%;border-radius:15%;touch-action:pan-y;background:transparent;padding:0;cursor:pointer}
+.portrait:focus-visible{outline-offset:-10px}
+[hidden]{display:none!important}
+:root[data-theme=gojo]{--red:#58dfff;--dim:#bdc7de;--line:#212941;--bg:#060914}
+[data-theme=gojo] header{background:#050816f5}
+[data-theme=gojo] .brand img{filter:hue-rotate(197deg) brightness(1.55)}
+[data-theme=gojo] .scene{--main:url(assets/infinity.jpg);--other:url(assets/moon.jpg);--halo:#ff345a}
+[data-theme=gojo] .primary{background:linear-gradient(110deg,#144eca,#6036d9)}
+[data-theme=gojo] .primary:hover{filter:brightness(1.2)}
+[data-theme=gojo] :is(.kicker,b){color:#76ddff}
+[data-theme=gojo] .tags span{background:#152147;color:#b3e6ff}
+[data-theme=gojo] .feature{background:#0b1123}
+[data-theme=gojo] .skills div{border-color:#3465ca}
+[data-theme=gojo] .demo{background:radial-gradient(ellipse at 55% 42%,#2c60bf,#191858 53%,#0b0c1c)}
+[data-theme=gojo] .demo>a{color:#dce9ff}
+[data-theme=gojo] :focus-visible{outline-color:#83e9ff}
+.sparks{position:absolute;inset:80px 0 0;pointer-events:none;overflow:hidden;z-index:-1}
+.sparks i{position:absolute;bottom:-5%;width:3px;height:3px;border-radius:50%;background:var(--red);box-shadow:0 0 7px 1px var(--red)}
+@media(prefers-reduced-motion:no-preference){
+  .theme span:before{transition:transform .22s}
+  :root:not([data-theme=gojo]) .base{animation:drift 4s ease-in-out infinite alternate;transform-origin:67% 36%}
+  :root:not([data-theme=gojo]) .base:after,[data-theme=gojo] .alternate:after{
+    content:"";position:absolute;inset:0;background:url(assets/blink.jpg) center/100% 100%;
+    mask-image:radial-gradient(ellipse 7% 4% at 66.5% 25.4%,black 70%,transparent);
+    animation:blink 5.2s steps(1) infinite}
+  @keyframes blink{0%,51%,94%{opacity:0}48%,91%{opacity:1}}
+  @keyframes drift{from{transform:var(--position) scale(1.012)}to{transform:var(--position) translateY(-.6%) scale(1.05)}}
+  .sparks i{animation:float-up var(--duration) linear infinite;animation-delay:var(--delay)}
+  @keyframes float-up{0%{opacity:0}22%{opacity:.85}65%{opacity:.45}100%{transform:translate(65px,-680px);opacity:0}}
+}
+@media(max-width:850px){.links{gap:14px}.tools{gap:10px}.theme{padding:6px 10px}}
+@media(max-width:760px){nav .outline{display:none}.brand{font-size:0;gap:0}.links a:nth-child(2){display:none}}
+@media(max-width:700px){
+  .portrait{top:64px;bottom:auto;left:19%;width:75%;height:calc(60vw - 40px)}
+  .hero .wrap{padding-top:calc(60vw + 50px)}
+  .actions{gap:10px}.actions a{height:46px;font-size:14px;gap:9px;padding:10px 15px}
+  .actions .outline{border:1px solid #ffffff52}
+  .sparks{height:80vw;top:64px}
+}
+@media(max-width:370px){.theme{padding:5px 7px;gap:6px}.links{font-size:13px;gap:10px}.actions a{padding:10px;gap:5px}}

@@ -11,20 +11,34 @@
 <link rel="icon" href="mark.svg">
 <link rel="preload" href="assets/barlow-condensed-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<link rel="preload" as="image" href="assets/infinity.jpg">
 <script src="app.js" defer></script>
 </head>
 <body id="top">
 <header><nav class="wrap" aria-label="Main">
 <a href="#top" class="brand"><img src="mark.svg" alt="" width="36" height="36"> ANKIT THAKUR</a>
 <div class="links"><a href="#work">Projects</a><a href="#stack">Stack</a><a href="#about">About</a></div>
+<div class="tools">
+<button class="theme" type="button" role="switch" aria-checked="false" aria-label="Yoich Tenkai" title="Toggle Gojo Domain Expansion" hidden>
+Yoich Tenkai<span aria-hidden="true"></span>
+</button>
 <a class="outline" href="https://github.com/Thakur0023">GitHub <span aria-hidden="true">↗</span></a>
+</div>
 </nav></header>
 <main>
-<section class="hero"><div class="wrap">
+<section class="hero">
+<div class="scene" aria-hidden="true">
+  <div class="art base"></div>
+  <div class="lens"><div class="art alternate"></div></div>
+</div>
+<div class="sparks" aria-hidden="true"></div>
+<button class="portrait" type="button" aria-label="Switch to Gojo" hidden></button>
+<div class="wrap">
 <div class="kicker">Android &amp; backend developer</div>
 <h1>Ankit<br><em>Thakur</em></h1>
 <p>I build Android apps with Kotlin and the Java services behind them.</p>
-<a class="primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+<div class="actions"><a class="primary" href="#work">Explore projects <span aria-hidden="true">↓</span></a>
+<a class="outline" href="assets/Ankit_Resume.pdf" target="_blank" rel="noopener" aria-label="View résumé PDF in a new tab">Résumé <span aria-hidden="true">↗</span></a></div>
 </div></section>
 <section class="wrap section" id="work">
 <h2>Selected projects<span>.</span></h2>
@@ -57,7 +71,7 @@
 <div class="kicker">About me</div>
 <h2>Beyond the code<span>.</span></h2>
 <p>I like following a feature all the way through a system. For RideShare, that meant figuring out how a driver’s GPS update travels from one phone, through a WebSocket, to a moving marker on another.</p>
-<p>Off the keyboard, I’m into anime, cars and bikes. The red moon and crows here are a nod to Itachi Uchiha. The swordsman takes a little inspiration from Yami Sukehiro, too.</p>
+<p>Off the keyboard, I’m into anime, cars and bikes. The crimson moon and katana are my nod to Itachi Uchiha and Yami Sukehiro. Hover over the portrait to reveal the other side, or turn on Yoich Tenkai for Gojo.</p>
 <a class="primary" href="https://github.com/Thakur0023">Find me on GitHub <span>↗</span></a>
 </section>
 </main>
